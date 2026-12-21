@@ -35,6 +35,10 @@
   --focus-ring: var(--gray-950);
   --status-live: #2f6b4f;
   --status-idle: var(--gray-400);
+  --data-positive: #2f6b4f;
+  --data-negative: #a8463d;
+  --data-positive-wash: #cddbd5;
+  --data-negative-wash: #ecd6d4;
   --overlay: rgba(10,10,10,.4);
   --hairline: rgba(10,10,10,.08);
   --shadow-none: none;
@@ -64,6 +68,10 @@
   --focus-ring: var(--gray-50);
   --status-live: #5fae8c;
   --status-idle: var(--gray-400);
+  --data-positive: #5fae8c;
+  --data-negative: #d9776c;
+  --data-positive-wash: #253e34;
+  --data-negative-wash: #482b27;
   --hairline: rgba(255,255,255,.1);
 }
 :root {

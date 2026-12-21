@@ -1,11 +1,7 @@
 /* Igor Sirotin Design System: grayscale, hairlines, Instrument Serif for figures,
    Geist for text, Geist Mono for labels. Tokens in tokens.css, shared base in base.css.
-   Buying and renting are told apart without hue: a flat wash for buying, hatching for renting. */
-
-:root {
-  --wash-buy: var(--border);
-  --hatch-rent: var(--text-tertiary);
-}
+   The chart uses the design system's data colours: green where buying is ahead, red where
+   renting is. The sign also reads without colour: above or below the zero line. */
 
 .page {
   max-width: calc(var(--page-max-wide) + 2 * var(--page-gutter));
@@ -187,14 +183,11 @@
   width: 10px;
   height: 10px;
   margin: 0 var(--space-3) 0 var(--space-5);
-  border: 1px solid var(--text-tertiary);
   vertical-align: -1px;
 }
 .swatch:first-child { margin-left: 0; }
-.swatch--buy  { background: var(--wash-buy); }
-.swatch--rent {
-  background: repeating-linear-gradient(135deg, var(--hatch-rent) 0 1px, transparent 1px 4px);
-}
+.swatch--buy  { background: var(--data-positive); }
+.swatch--rent { background: var(--data-negative); }
 
 #chart {
   display: block;
@@ -209,13 +202,12 @@
 }
 #chart .axis      { stroke: var(--border-strong); stroke-width: 1; }
 #chart .line      { fill: none; stroke: var(--text-primary); stroke-width: 1.4; stroke-linejoin: round; }
-#chart .area-buy  { fill: var(--wash-buy); }
-#chart .area-rent { fill: url(#hatch-rent); }
-#chart .hatch     { stroke: var(--hatch-rent); stroke-width: 1; }
+#chart .area-buy  { fill: var(--data-positive-wash); }
+#chart .area-rent { fill: var(--data-negative-wash); }
 #chart .mark-line { stroke: var(--text-primary); stroke-width: 1; stroke-dasharray: 2 3; }
 #chart .mark-dot  { stroke-width: 2; }
-#chart .mark-dot.is-buy  { fill: var(--text-primary); stroke: var(--bg); }
-#chart .mark-dot.is-rent { fill: var(--bg); stroke: var(--text-primary); }
+#chart .mark-dot.is-buy  { fill: var(--data-positive); stroke: var(--bg); }
+#chart .mark-dot.is-rent { fill: var(--data-negative); stroke: var(--bg); }
 #chart .mark-text { fill: var(--text-primary); }
 #chart .hit       { fill: transparent; cursor: pointer; }
 #chart .hit:hover { fill: var(--hairline); }
@@ -498,3 +490,4 @@
 @media print {
   .btn, .saves, .topbar__home { display: none; }
 }
+

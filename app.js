@@ -657,10 +657,6 @@
     below.appendChild(svg('rect', { x: 0, y: zero, width: W, height: H - zero }));
     defs.appendChild(above);
     defs.appendChild(below);
-    // Grayscale design: renting ahead is hatched, buying ahead is a flat wash.
-    var hatch = svg('pattern', { id: 'hatch-rent', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
-    hatch.appendChild(svg('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'hatch' }));
-    defs.appendChild(hatch);
     chart.appendChild(defs);
 
     chart.appendChild(svg('path', { d: area, class: 'area-buy', 'clip-path': 'url(#clip-above)' }));

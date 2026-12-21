@@ -63,6 +63,10 @@
     --accent-hover: var(--gray-200);
     --focus-ring: var(--gray-50);
     --status-live: #5fae8c;
+    --data-positive: #5fae8c;
+    --data-negative: #d9776c;
+    --data-positive-wash: #253e34;
+    --data-negative-wash: #482b27;
     --hairline: rgba(255, 255, 255, 0.1);
   }
 }
