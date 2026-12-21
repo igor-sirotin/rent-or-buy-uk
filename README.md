@@ -4,7 +4,9 @@ A single-page UK calculator that answers one question: **if you would sell again
 N years, is it worth buying a home now — or are you better off renting and leaving
 the money in a savings account?**
 
-No build step, no dependencies, no tracking. Static files only.
+No build step, no dependencies, no tracking, no third-party requests. Static files only.
+
+Live at **https://igorsirotin.dev/rent-or-buy/**.
 
 ## The idea
 
@@ -64,9 +66,29 @@ node test.js                  # sanity checks for the arithmetic
 index.html   markup and the fixed footnotes
 model.js     the arithmetic — stamp duty, mortgage, the two worlds; no DOM
 app.js       the parameter list, rendering, chart, page address
-styles.css   styling
+styles.css   styling for this page
+tokens.css   design tokens, copied verbatim from the Igor Sirotin Design System
+base.css     shared base: self-hosted fonts, dark mode, buttons, labels
+fonts/       Instrument Serif, Geist, Geist Mono (latin, woff2; SIL OFL 1.1)
+logo.svg     logo and favicon
 test.js      checks for model.js
 ```
+
+## Design
+
+Follows the Igor Sirotin Design System, like [igorsirotin.dev](https://igorsirotin.dev):
+grayscale only, hairlines, Instrument Serif for figures and titles, Geist for text,
+Geist Mono for labels, dark mode from the OS. Buying and renting are told apart
+without colour: a flat wash for buying, hatching for renting. `tokens.css` and
+`base.css` are shared with the other small apps on the site; re-copy `tokens.css`
+from the design system when it changes rather than editing it here.
+
+## Publishing
+
+[igorsirotin.dev](https://github.com/igor-sirotin/igorsirotin.dev) includes this repo
+as a git submodule and copies the page files into `/rent-or-buy/` when it builds.
+Merging here does not publish: the site picks up the new commit through a
+submodule bump PR there.
 
 ## License
 

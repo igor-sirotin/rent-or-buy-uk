@@ -1,0 +1,177 @@
+/* Shared base for Igor Sirotin's small web apps: self-hosted fonts, OS-following dark
+   mode and element defaults. Matches igorsirotin.dev (src/styles/global.css there).
+   tokens.css, loaded before this file, is a verbatim copy from the design system. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+:root {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Geist Variable", "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --type-title: var(--weight-regular) var(--text-xl) / var(--leading-snug) var(--font-display);
+  --type-heading: var(--weight-medium) var(--text-md) / var(--leading-snug) var(--font-sans);
+  --type-body: var(--weight-regular) var(--text-base) / var(--leading-relaxed) var(--font-sans);
+  --type-small: var(--weight-regular) var(--text-sm) / var(--leading-normal) var(--font-sans);
+  --type-mono: var(--weight-regular) var(--text-xs) / var(--leading-normal) var(--font-mono);
+  --type-label: var(--weight-medium) var(--text-2xs) / 1 var(--font-mono);
+  --shadow-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus-ring);
+  --transition-base: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light dark;
+}
+
+/* Dark theme follows the OS. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--gray-950);
+    --bg-subtle: #101010;
+    --surface-card: #121212;
+    --surface-sunken: #161616;
+    --surface-inverse: var(--gray-50);
+    --surface-inverse-hover: var(--gray-200);
+    --text-primary: var(--gray-50);
+    --text-secondary: var(--gray-400);
+    --text-tertiary: #808080;
+    --text-inverse: var(--gray-950);
+    --text-inverse-secondary: var(--gray-600);
+    --text-link: var(--gray-50);
+    --border: #242424;
+    --border-strong: #333333;
+    --border-inverse: var(--gray-300);
+    --accent: var(--gray-50);
+    --accent-fg: var(--gray-950);
+    --accent-hover: var(--gray-200);
+    --focus-ring: var(--gray-50);
+    --status-live: #5fae8c;
+    --hairline: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition-base: 0ms; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font: var(--type-body);
+  text-wrap: pretty;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  transition: border-color var(--transition-base);
+}
+a:hover { border-bottom-color: var(--text-primary); }
+
+::selection { background: var(--text-primary); color: var(--bg); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* Top bar: app logo and name on the left, a way back to the site on the right. */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--border);
+}
+.topbar__app {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border: 0;
+  font: var(--type-heading);
+  letter-spacing: var(--tracking-tight);
+}
+.topbar__app svg { width: 24px; height: 24px; flex: none; }
+.topbar__home {
+  font: var(--type-mono);
+  color: var(--text-tertiary);
+  border-bottom-color: transparent;
+}
+.topbar__home:hover { color: var(--text-primary); }
+
+/* The logo tile inverts with the theme. */
+.logo__tile { fill: var(--surface-inverse); }
+.logo__ink { fill: var(--text-inverse); stroke: var(--text-inverse); }
+.logo__ink-line { fill: none; stroke: var(--text-inverse); }
+.logo__ink-soft { fill: none; stroke: var(--text-inverse-secondary); }
+
+/* Mono section label: the only place for UPPERCASE. */
+.label {
+  font: var(--type-label);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* Segmented control and buttons: emphasis by inversion. */
+.seg {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+}
+.seg__btn,
+.btn {
+  font: var(--type-small);
+  font-weight: var(--weight-medium);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+.seg__btn:hover,
+.btn:hover { color: var(--text-primary); background: var(--surface-sunken); }
+.seg__btn.is-active,
+.btn--primary {
+  color: var(--accent-fg);
+  background: var(--accent);
+}
+.seg__btn.is-active:hover,
+.btn--primary:hover { color: var(--accent-fg); background: var(--accent-hover); }
+.btn { border-color: var(--border-strong); }
+.btn--primary { border-color: var(--accent); }
