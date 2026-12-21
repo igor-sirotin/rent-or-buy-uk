@@ -69,14 +69,14 @@
       id: 'you', title: 'You', fields: [
         { sub: 'This purchase is your' },
         { id: 'buyer', kind: 'choice', def: 'first', options: [
-          ['first', 'first home'], ['mover', 'next home'], ['additional', 'second home']
+          ['first', 'First home'], ['mover', 'Next home'], ['additional', 'Second home']
         ] },
         { id: 'nonResident', label: 'Not UK resident', kind: 'tick', def: false },
         { id: 'mainResidence', label: 'Main residence — no tax on the gain', kind: 'tick', def: true },
 
         { sub: 'Income tax band' },
         { id: 'taxBand', kind: 'choice', def: 'basic', options: [
-          ['basic', 'basic'], ['higher', 'higher'], ['additional', 'additional']
+          ['basic', 'Basic'], ['higher', 'Higher'], ['additional', 'Additional']
         ] },
         { id: 'savingsTax', label: 'Tax on savings interest', kind: 'percent', def: 24 },
         { id: 'savingsAllowance', label: 'Tax-free interest', kind: 'money', per: 'yr', def: 1000 },
@@ -302,7 +302,7 @@
   }
 
   function action(label, handler, primary) {
-    var button = el('button', 'pill-btn' + (primary ? ' pill-btn--primary' : ''), label);
+    var button = el('button', 'btn' + (primary ? ' btn--primary' : ''), label);
     button.type = 'button';
     button.addEventListener('click', handler);
     return button;
@@ -314,7 +314,7 @@
     bar.textContent = '';
 
     var list = el('div', 'saves__list');
-    list.appendChild(el('span', 'eyebrow', 'Saved'));
+    list.appendChild(el('span', 'label', 'Saved'));
     if (!saves.length) {
       list.appendChild(el('span', 'saves__empty', 'Nothing yet. Name this calculation to keep it in this browser.'));
     }
@@ -338,13 +338,13 @@
       var input = el('input');
       input.type = 'text';
       input.maxLength = 60;
-      input.placeholder = 'name, e.g. option A';
+      input.placeholder = 'Name, e.g. option A';
       input.setAttribute('aria-label', 'Name for this calculation');
       form.appendChild(input);
-      var confirmButton = el('button', 'pill-btn pill-btn--primary', 'save');
+      var confirmButton = el('button', 'btn btn--primary', 'Save');
       confirmButton.type = 'submit';
       form.appendChild(confirmButton);
-      form.appendChild(action('cancel', function () { naming = false; renderSaves(); }));
+      form.appendChild(action('Cancel', function () { naming = false; renderSaves(); }));
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         if (!saveAs(input.value)) input.focus();
@@ -359,18 +359,18 @@
     }
 
     if (dirty) {
-      actions.appendChild(action('save', saveCurrent, true));
-      actions.appendChild(action('revert', function () {
+      actions.appendChild(action('Save', saveCurrent, true));
+      actions.appendChild(action('Revert', function () {
         state = clean(find(current).values);
         sync(true);
         update();
       }));
     }
-    actions.appendChild(action(current ? 'save as new' : 'save as', function () {
+    actions.appendChild(action(current ? 'Save as new' : 'Save as', function () {
       naming = true;
       renderSaves();
     }, !current && !saves.length));
-    if (current) actions.appendChild(action('delete', remove));
+    if (current) actions.appendChild(action('Delete', remove));
     bar.appendChild(actions);
   }
 
@@ -418,10 +418,10 @@
   }
 
   function choiceField(field) {
-    var wrap = el('div', 'choice');
+    var wrap = el('div', 'seg choice');
     wrap.setAttribute('role', 'group');
     var buttons = field.options.map(function (option) {
-      var button = el('button', 'choice__btn', option[1]);
+      var button = el('button', 'seg__btn choice__btn', option[1]);
       button.type = 'button';
       button.addEventListener('click', function () {
         state[field.id] = option[0];
@@ -686,7 +686,7 @@
       var ahead = chosen.advantage >= 0;
       chart.appendChild(svg('line', { x1: cx, x2: cx, y1: top, y2: H - bottom, class: 'mark-line' }));
       chart.appendChild(svg('circle', {
-        cx: cx, cy: cy, r: 5, class: 'mark-dot', fill: ahead ? 'var(--buy)' : 'var(--rent)'
+        cx: cx, cy: cy, r: 5, class: 'mark-dot ' + (ahead ? 'is-buy' : 'is-rent')
       }));
       var anchor = cx > W - 90 ? 'end' : cx < left + 50 ? 'start' : 'middle';
       chart.appendChild(svg('text', { x: cx, y: top - 8, 'text-anchor': anchor, class: 'mark-text' },
