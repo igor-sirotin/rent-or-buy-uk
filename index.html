@@ -49,13 +49,13 @@
   <section class="saves" id="saves" aria-label="Saved calculations"></section>
 
   <!-- The answer -->
-  <section class="verdict" id="verdict" aria-live="polite">
-    <div class="verdict__sum">
-      <div class="label" id="verdict-eyebrow"></div>
-      <div class="verdict__figure" id="verdict-figure"></div>
-    </div>
+  <section class="verdict" id="verdict" aria-live="polite" aria-atomic="true">
     <div class="verdict__call">
-      <div class="verdict__name" id="verdict-name"></div>
+      <div class="label" id="verdict-eyebrow"></div>
+      <div class="verdict__answer" id="verdict-answer"></div>
+      <div class="verdict__gap"><span id="verdict-lead"></span> <strong id="verdict-figure"></strong> <span id="verdict-tail"></span></div>
+    </div>
+    <div class="verdict__why">
       <div class="verdict__meta" id="verdict-meta"></div>
       <div class="verdict__note" id="verdict-note"></div>
     </div>

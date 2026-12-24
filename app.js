@@ -503,15 +503,25 @@
   }
 
   function renderVerdict(result, points, horizon) {
-    var buying = result.advantage >= 0;
-    var n = result.years;
+    var gap = Math.round(result.advantage);
+    var outcome = gap > 0 ? 'buy' : gap < 0 ? 'rent' : 'even';
+    // The answer itself is the headline: the two outcomes must not look alike.
+    var words = {
+      buy: ['Buy', 'You end up', 'better off than renting.'],
+      rent: ['Keep renting', 'Buying would leave you', 'worse off.'],
+      even: ['No difference', 'Buying and renting end up', 'apart.']
+    }[outcome];
 
-    document.getElementById('verdict').classList.toggle('is-rent', !buying);
-    text('verdict-eyebrow', 'sold after ' + years(n) + ', ' + (buying ? 'buying' : 'renting') + ' is ahead by');
-    text('verdict-figure', money(Math.abs(result.advantage)));
-    text('verdict-name', buying ? 'Buy' : 'Keep renting');
+    var panel = document.getElementById('verdict');
+    panel.classList.toggle('is-buy', outcome === 'buy');
+    panel.classList.toggle('is-rent', outcome === 'rent');
+    text('verdict-eyebrow', 'if you sell after ' + years(result.years));
+    text('verdict-answer', words[0]);
+    text('verdict-lead', words[1]);
+    text('verdict-figure', money(Math.abs(gap)));
+    text('verdict-tail', words[2]);
     text('verdict-meta',
-      money(result.buyWealth) + ' in hand buying  ·  ' + money(result.rentWealth) + ' renting');
+      money(result.buyWealth) + ' in hand if you buy\n' + money(result.rentWealth) + ' in hand if you rent');
 
     var from = model.breakEven(points);
     var note;
