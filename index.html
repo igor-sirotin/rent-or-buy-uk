@@ -52,11 +52,20 @@
   <section class="verdict" id="verdict" aria-live="polite" aria-atomic="true">
     <div class="verdict__call">
       <div class="label" id="verdict-eyebrow"></div>
-      <div class="verdict__answer" id="verdict-answer"></div>
-      <div class="verdict__gap"><span id="verdict-lead"></span> <strong id="verdict-figure"></strong> <span id="verdict-tail"></span></div>
+      <p class="visually-hidden" id="verdict-spoken"></p>
+      <div class="verdict__pair" aria-hidden="true">
+        <div class="verdict__side" id="verdict-rent">
+          <span class="verdict__word">Rent</span>
+          <span class="verdict__hand"><b id="verdict-rent-hand"></b> in hand</span>
+        </div>
+        <div class="verdict__side" id="verdict-buy">
+          <span class="verdict__word">Buy</span>
+          <span class="verdict__hand"><b id="verdict-buy-hand"></b> in hand</span>
+        </div>
+      </div>
     </div>
     <div class="verdict__why">
-      <div class="verdict__meta" id="verdict-meta"></div>
+      <div class="verdict__gap"><span id="verdict-lead"></span> <strong id="verdict-figure"></strong> <span id="verdict-tail"></span></div>
       <div class="verdict__note" id="verdict-note"></div>
     </div>
   </section>
