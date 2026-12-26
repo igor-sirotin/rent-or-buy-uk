@@ -49,14 +49,15 @@
   <section class="saves" id="saves" aria-label="Saved calculations"></section>
 
   <!-- The answer -->
-  <section class="verdict" id="verdict" aria-live="polite">
-    <div class="verdict__sum">
-      <div class="label" id="verdict-eyebrow"></div>
-      <div class="verdict__figure" id="verdict-figure"></div>
-    </div>
-    <div class="verdict__call">
-      <div class="verdict__name" id="verdict-name"></div>
-      <div class="verdict__meta" id="verdict-meta"></div>
+  <section class="verdict" id="verdict" aria-live="polite" aria-atomic="true">
+    <div class="label" id="verdict-eyebrow"></div>
+    <div class="verdict__figure" id="verdict-figure"></div>
+    <div class="verdict__why">
+      <div class="verdict__gap" id="verdict-lead"></div>
+      <dl class="verdict__sums">
+        <div><dt>If you buy: left after the sale</dt><dd id="verdict-buy"></dd></div>
+        <div><dt>If you rent: in savings by then</dt><dd id="verdict-rent"></dd></div>
+      </dl>
       <div class="verdict__note" id="verdict-note"></div>
     </div>
   </section>

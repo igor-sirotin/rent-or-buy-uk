@@ -503,15 +503,21 @@
   }
 
   function renderVerdict(result, points, horizon) {
-    var buying = result.advantage >= 0;
-    var n = result.years;
-
-    document.getElementById('verdict').classList.toggle('is-rent', !buying);
-    text('verdict-eyebrow', 'sold after ' + years(n) + ', ' + (buying ? 'buying' : 'renting') + ' is ahead by');
-    text('verdict-figure', money(Math.abs(result.advantage)));
-    text('verdict-name', buying ? 'Buy' : 'Keep renting');
-    text('verdict-meta',
-      money(result.buyWealth) + ' in hand buying  ·  ' + money(result.rentWealth) + ' renting');
+    var gap = Math.round(result.advantage);
+    var outcome = gap > 0 ? 'buy' : gap < 0 ? 'rent' : 'even';
+    var lead = {
+      buy: 'Buying leaves you better off.',
+      rent: 'Buying leaves you worse off. Keep renting.',
+      even: 'Buying and renting come out the same.'
+    }[outcome];
+    var panel = document.getElementById('verdict');
+    panel.classList.toggle('is-buy', outcome === 'buy');
+    panel.classList.toggle('is-rent', outcome === 'rent');
+    text('verdict-eyebrow', 'buying instead of renting, sold after ' + years(result.years));
+    text('verdict-figure', signed(gap));
+    text('verdict-lead', lead);
+    text('verdict-buy', money(result.buyWealth));
+    text('verdict-rent', money(result.rentWealth));
 
     var from = model.breakEven(points);
     var note;

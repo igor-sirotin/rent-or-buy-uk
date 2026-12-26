@@ -1,7 +1,8 @@
 /* Igor Sirotin Design System: grayscale, hairlines, Instrument Serif for figures,
    Geist for text, Geist Mono for labels. Tokens in tokens.css, shared base in base.css.
-   The chart uses the design system's data colours: green where buying is ahead, red where
-   renting is. The sign also reads without colour: above or below the zero line. */
+   The verdict and the chart use the design system's data colours: green where buying is
+   ahead, red where renting is. Both also read without colour: the verdict by its sign and
+   the sentence beside it, the chart above or below the zero line. */
 
 .page {
   max-width: calc(var(--page-max-wide) + 2 * var(--page-gutter));
@@ -110,41 +111,58 @@
 
 /* The verdict ------------------------------------------------------------- */
 
+/* The signed gap is the headline: a red minus when buying loses to renting, a green plus
+   when it wins, so the two outcomes never look alike. The text beside it says it in words. */
 .verdict {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: end;
-  padding: var(--space-9) 0 var(--space-8);
-  border-top: 1px solid var(--border);
+  gap: var(--space-6) var(--space-8);
+  align-items: start;
+  padding: var(--space-8) 0;
 }
+.verdict > .label { grid-column: 1 / -1; }
 
-.verdict__sum,
-.verdict__call {
+.verdict__why {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
-.verdict__sum { gap: var(--space-5); }
 
 .verdict__figure {
   font-family: var(--font-display);
-  font-size: clamp(var(--text-4xl), 11vw, 104px);
+  font-size: clamp(64px, 11vw, 112px);
   line-height: 0.9;
   letter-spacing: var(--tracking-tight);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.is-buy .verdict__figure  { color: var(--data-positive); }
+.is-rent .verdict__figure { color: var(--data-negative); }
+
+/* What each choice leaves on sale day; the figure above is the first minus the second. */
+.verdict__sums { margin: 0; }
+.verdict__sums div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  font: var(--type-small);
+  color: var(--text-secondary);
+}
+.verdict__sums dd {
+  margin: 0;
+  font: var(--type-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
-.verdict__name {
+.verdict__gap {
   font-family: var(--font-display);
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
-}
-
-.verdict__meta {
-  font: var(--type-mono);
-  color: var(--text-secondary);
-  white-space: pre-wrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .verdict__note {
@@ -482,7 +500,6 @@
   .ledgers,
   .params { grid-template-columns: minmax(0, 1fr); }
 
-  .verdict { align-items: start; gap: var(--space-6); padding-top: var(--space-8); }
   .group--buy { grid-column: auto; grid-row: auto; }
   .notes { grid-template-columns: minmax(0, 1fr); }
 }

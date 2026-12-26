@@ -78,9 +78,10 @@ test.js      checks for model.js
 
 Follows the Igor Sirotin Design System, like [igorsirotin.dev](https://igorsirotin.dev):
 grayscale only, hairlines, Instrument Serif for figures and titles, Geist for text,
-Geist Mono for labels, dark mode from the OS. The chart uses the design system's
-data colours (`--data-positive` green where buying is ahead, `--data-negative` red
-where renting is); the sign also reads from the zero line. `tokens.css` and
+Geist Mono for labels, dark mode from the OS. The verdict and the
+chart use the design system's data colours (`--data-positive` green where buying is
+ahead, `--data-negative` red where renting is). Neither relies on colour alone: the
+verdict has its sign and a sentence in words, and the chart has its zero line. `tokens.css` and
 `base.css` are shared with the other small apps on the site; re-copy `tokens.css`
 from the design system when it changes rather than editing it here.
 
