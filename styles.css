@@ -1,8 +1,8 @@
 /* Igor Sirotin Design System: grayscale, hairlines, Instrument Serif for figures,
    Geist for text, Geist Mono for labels. Tokens in tokens.css, shared base in base.css.
-   The verdict crosses out the losing choice. Its amount and the chart use the design
-   system's data colours: green where buying is ahead, red where renting is. The chart
-   also reads without colour: above or below the zero line. */
+   The verdict and the chart use the design system's data colours: green where buying is
+   ahead, red where renting is. Both also read without colour: the verdict by its sign and
+   the sentence beside it, the chart above or below the zero line. */
 
 .page {
   max-width: calc(var(--page-max-wide) + 2 * var(--page-gutter));
@@ -109,20 +109,10 @@
 }
 .saves__name input::placeholder { color: var(--text-tertiary); }
 
-/* For screen readers only. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* The verdict ------------------------------------------------------------- */
 
-/* Both choices in huge type with the losing one crossed out, so the answer reads without
-   colour and the two outcomes never look alike. */
+/* The signed gap is the headline: a red minus when buying loses to renting, a green plus
+   when it wins, so the two outcomes never look alike. The text beside it says it in words. */
 .verdict {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -138,46 +128,35 @@
   gap: var(--space-5);
 }
 
-.verdict__pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-}
-
-.verdict__word {
-  position: relative;
-  display: inline-block;
+.verdict__figure {
   font-family: var(--font-display);
-  font-size: clamp(64px, 10vw, 96px);
-  line-height: 0.95;
+  font-size: clamp(64px, 11vw, 112px);
+  line-height: 0.9;
   letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.is-out .verdict__word { color: color-mix(in srgb, var(--text-tertiary) 55%, var(--bg)); }
-.is-out .verdict__word::after {
-  content: "";
-  position: absolute;
-  left: -0.05em;
-  right: -0.05em;
-  top: 0.55em;
-  height: 0.04em;
-  background: var(--text-primary);
-  transform: rotate(-4deg);
-}
+.is-buy .verdict__figure  { color: var(--data-positive); }
+.is-rent .verdict__figure { color: var(--data-negative); }
 
-.verdict__hand {
-  display: block;
-  margin-top: var(--space-5);
-  font: var(--type-mono);
+/* What each choice leaves on sale day; the figure above is the first minus the second. */
+.verdict__sums { margin: 0; }
+.verdict__sums div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  font: var(--type-small);
   color: var(--text-secondary);
 }
-.verdict__hand b {
-  display: block;
-  font-size: var(--text-base);
-  font-weight: var(--weight-regular);
+.verdict__sums dd {
+  margin: 0;
+  font: var(--type-mono);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
-.is-out .verdict__hand b { color: var(--text-secondary); }
 
 .verdict__gap {
   font-family: var(--font-display);
@@ -185,9 +164,6 @@
   line-height: var(--leading-snug);
   font-variant-numeric: tabular-nums;
 }
-.verdict__gap strong { font-weight: var(--weight-regular); }
-.is-buy .verdict__gap strong  { color: var(--data-positive); }
-.is-rent .verdict__gap strong { color: var(--data-negative); }
 
 .verdict__note {
   font: var(--type-small);

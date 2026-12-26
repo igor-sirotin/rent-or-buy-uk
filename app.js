@@ -505,27 +505,19 @@
   function renderVerdict(result, points, horizon) {
     var gap = Math.round(result.advantage);
     var outcome = gap > 0 ? 'buy' : gap < 0 ? 'rent' : 'even';
-    var words = {
-      buy: ['Buy.', 'You end up', 'better off than renting.'],
-      rent: ['Keep renting.', 'Buying would leave you', 'worse off.'],
-      even: ['No difference.', 'Buying and renting end up', 'apart.']
+    var lead = {
+      buy: 'Buying leaves you better off.',
+      rent: 'Buying leaves you worse off. Keep renting.',
+      even: 'Buying and renting come out the same.'
     }[outcome];
-    var rentHand = money(result.rentWealth);
-    var buyHand = money(result.buyWealth);
-
     var panel = document.getElementById('verdict');
     panel.classList.toggle('is-buy', outcome === 'buy');
     panel.classList.toggle('is-rent', outcome === 'rent');
-    // Both choices are always shown; the losing one is crossed out.
-    document.getElementById('verdict-rent').classList.toggle('is-out', outcome === 'buy');
-    document.getElementById('verdict-buy').classList.toggle('is-out', outcome === 'rent');
-    text('verdict-eyebrow', 'if you sell after ' + years(result.years));
-    text('verdict-spoken', words[0] + ' ' + rentHand + ' in hand if you rent, ' + buyHand + ' if you buy.');
-    text('verdict-rent-hand', rentHand);
-    text('verdict-buy-hand', buyHand);
-    text('verdict-lead', words[1]);
-    text('verdict-figure', money(Math.abs(gap)));
-    text('verdict-tail', words[2]);
+    text('verdict-eyebrow', 'buying instead of renting, sold after ' + years(result.years));
+    text('verdict-figure', signed(gap));
+    text('verdict-lead', lead);
+    text('verdict-buy', money(result.buyWealth));
+    text('verdict-rent', money(result.rentWealth));
 
     var from = model.breakEven(points);
     var note;

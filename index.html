@@ -51,21 +51,13 @@
   <!-- The answer -->
   <section class="verdict" id="verdict" aria-live="polite" aria-atomic="true">
     <div class="label" id="verdict-eyebrow"></div>
-    <div class="verdict__call">
-      <p class="visually-hidden" id="verdict-spoken"></p>
-      <div class="verdict__pair" aria-hidden="true">
-        <div class="verdict__side" id="verdict-rent">
-          <span class="verdict__word">Rent</span>
-          <span class="verdict__hand"><b id="verdict-rent-hand"></b> in hand</span>
-        </div>
-        <div class="verdict__side" id="verdict-buy">
-          <span class="verdict__word">Buy</span>
-          <span class="verdict__hand"><b id="verdict-buy-hand"></b> in hand</span>
-        </div>
-      </div>
-    </div>
+    <div class="verdict__figure" id="verdict-figure"></div>
     <div class="verdict__why">
-      <div class="verdict__gap"><span id="verdict-lead"></span> <strong id="verdict-figure"></strong> <span id="verdict-tail"></span></div>
+      <div class="verdict__gap" id="verdict-lead"></div>
+      <dl class="verdict__sums">
+        <div><dt>If you buy: left after the sale</dt><dd id="verdict-buy"></dd></div>
+        <div><dt>If you rent: in savings by then</dt><dd id="verdict-rent"></dd></div>
+      </dl>
       <div class="verdict__note" id="verdict-note"></div>
     </div>
   </section>
