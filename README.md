@@ -8,6 +8,8 @@ No build step, no dependencies, no tracking, no third-party requests. Static fil
 
 Live at **https://rent-or-buy.igorsirotin.dev/**.
 
+![The verdict, a chart of buying minus renting by year of sale, and the main figures](docs/screenshot.png)
+
 ## The idea
 
 Two parallel worlds are walked month by month, and both spend exactly the same cash:
@@ -71,6 +73,7 @@ tokens.css   design tokens, copied verbatim from the Igor Sirotin Design System
 base.css     shared base: self-hosted fonts, dark mode, buttons, labels
 fonts/       Instrument Serif, Geist, Geist Mono (latin, woff2; SIL OFL 1.1)
 logo.svg     logo and favicon
+docs/        screenshot for this README
 test.js      checks for model.js
 ```
 
