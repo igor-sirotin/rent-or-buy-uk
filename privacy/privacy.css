@@ -1,0 +1,28 @@
+/* Privacy policy: one readable column. Loaded with tokens.css and base.css only. */
+
+.page {
+  max-width: calc(var(--page-max) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter) var(--space-9);
+}
+.policy { max-width: var(--measure); padding-top: var(--space-8); }
+.policy h1 {
+  font: var(--weight-regular) var(--text-2xl) / var(--leading-tight) var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+.policy .updated {
+  margin: var(--space-5) 0 var(--space-7);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--border);
+  font: var(--type-mono);
+  color: var(--text-tertiary);
+}
+.policy h2 { margin-top: var(--space-8); font: var(--type-title); }
+.policy p + p,
+.policy h2 + p,
+.policy ul + p,
+.policy ul { margin-top: var(--space-5); }
+.policy ul { margin-bottom: 0; padding-left: var(--space-7); }
+.policy li + li { margin-top: var(--space-3); }
+.policy strong { font-weight: var(--weight-medium); }
+.policy code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
