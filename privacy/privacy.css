@@ -17,12 +17,4 @@
   font: var(--type-mono);
   color: var(--text-tertiary);
 }
-.policy h2 { margin-top: var(--space-8); font: var(--type-title); }
-.policy p + p,
-.policy h2 + p,
-.policy ul + p,
-.policy ul { margin-top: var(--space-5); }
-.policy ul { margin-bottom: 0; padding-left: var(--space-7); }
-.policy li + li { margin-top: var(--space-3); }
-.policy strong { font-weight: var(--weight-medium); }
-.policy code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
+.policy p + p { margin-top: var(--space-5); }
