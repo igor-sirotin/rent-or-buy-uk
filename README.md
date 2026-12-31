@@ -66,6 +66,7 @@ node test.js                  # sanity checks for the arithmetic
 
 ```
 index.html   markup and the fixed footnotes
+privacy/     privacy policy; update it and its date when the page stores or sends something new
 model.js     the arithmetic — stamp duty, mortgage, the two worlds; no DOM
 app.js       the parameter list, rendering, chart, page address
 styles.css   styling for this page
